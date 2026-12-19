@@ -1,0 +1,734 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>DIWW Market</title>
+<style>
+:root{--a:#8b5cf6;--b:#6d28d9;--glow:#8b5cf655;--bg:#07060d;--card:#120e1f;--card2:#1a1430;--line:#2a2050;--text:#f5f3ff;--muted:#9b93b8;--bad:#fb7185;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100%;background:radial-gradient(900px 500px at 85% -10%,#2b1466 0,transparent 60%),radial-gradient(700px 400px at -10% 30%,#1b0f3d 0,transparent 60%),var(--bg);color:var(--text);font:13px/1.4 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:110px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:disabled{opacity:.4;cursor:not-allowed}
+input,select{width:100%;background:#0c0918;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;outline:none}
+input:focus,select:focus{border-color:var(--a);box-shadow:0 0 0 3px var(--glow)}
+.hidden{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px))}
+.top{position:sticky;top:0;z-index:20;background:#07060dcc;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff10}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}
+.logo{font-weight:900;letter-spacing:1px;font-size:16px;display:flex;align-items:center;gap:9px}
+.logo i{width:26px;height:26px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--b));font-style:normal;box-shadow:0 6px 18px var(--glow)}
+.logo span{color:var(--a)}
+.pill{display:flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-weight:700;font-size:12px}
+.pill b{color:var(--a)}
+.hero{position:relative;border-radius:24px;overflow:hidden;border:1px solid #3b2a6e;background:linear-gradient(120deg,#2a1657,#0d0a18);aspect-ratio:16/9;max-height:460px;box-shadow:0 20px 60px #000a}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,#07060ddd,#07060d55 55%,transparent),linear-gradient(0deg,#07060d 0,transparent 45%)}
+.hero-text{position:absolute;left:0;bottom:0;padding:24px;max-width:620px}
+.hero-cap{position:absolute;right:14px;top:12px;font-size:11px;color:#ddd6fe;background:#0008;padding:5px 10px;border-radius:999px}
+.hero-fb{position:absolute;inset:0;display:grid;place-items:center;font-size:90px;opacity:.5}
+.eyebrow{font-size:11px;font-weight:900;letter-spacing:2px;color:#c4b5fd;text-transform:uppercase}
+.hero h1{margin:8px 0 6px;font-size:clamp(20px,3.2vw,30px);line-height:1.1}
+.hero h1 span{color:var(--a)}
+.hero p{margin:0 0 14px;color:#d4d0e8}
+.btn{display:inline-block;padding:10px 15px;border-radius:12px;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(120deg,var(--a),var(--b));box-shadow:0 10px 30px var(--glow)}
+.btn.block{display:block;width:100%;text-align:center}
+.ghost{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-weight:700}
+.danger{background:#3f1a2a;color:#fecdd3;padding:8px 12px;border-radius:10px;font-weight:700;font-size:13px}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:26px 0 12px;gap:10px}
+.section-title h2{margin:0;font-size:16px}
+.section-title small,.muted,.small{color:var(--muted)}
+.small{font-size:11px}
+.search{margin-top:18px}
+.search input{border-radius:999px;background:var(--card);padding-left:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;margin-top:16px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:#cbc5e6;font-weight:700;font-size:12px}
+.chip.on{background:linear-gradient(120deg,var(--a),var(--b));border-color:transparent;color:#fff;box-shadow:0 6px 18px var(--glow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.item{background:linear-gradient(170deg,#1a1233,#0d0a18);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.2s;cursor:pointer}
+.item:hover{transform:translateY(-3px);border-color:var(--a);box-shadow:0 14px 34px var(--glow)}
+.art{position:relative;height:100px;display:grid;place-items:center;font-size:36px;font-weight:900;color:#e9d5ff;background:radial-gradient(circle at 50% 35%,#4c2a8f,#1a1233 70%)}
+.disc{position:absolute;top:10px;left:10px;background:linear-gradient(120deg,#f43f5e,#fb7185);color:#fff;font-size:11px;font-weight:900;padding:4px 8px;border-radius:8px}
+.body{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.game{font-size:11px;color:#c4b5fd;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.item h3{margin:0;font-size:13px;line-height:1.25}
+.price{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;margin-top:4px}
+.price b{color:var(--a);font-size:13px}
+.price s{color:var(--muted);font-size:12px}
+.foot{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center}
+.stock{font-size:12px;color:var(--muted)}
+.stock.out{color:var(--bad)}
+.add{width:32px;height:32px;border-radius:10px;background:linear-gradient(120deg,var(--a),var(--b));color:#fff;font-size:17px;font-weight:800;box-shadow:0 6px 16px var(--glow)}
+.empty{text-align:center;padding:40px 16px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:20px}
+.panel{background:linear-gradient(170deg,#1a1233,#0d0a18);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
+.panel h3{margin:0 0 12px;font-size:14px}
+.panel h4{margin:16px 0 8px;font-size:14px;color:#c4b5fd}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.notif{display:flex;gap:12px;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:10px}
+.notif .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:var(--card2);flex:none}
+.notif.new{border-color:var(--a);box-shadow:0 0 0 1px var(--glow) inset}
+.notif b{display:block}
+.line-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line-item:last-child{border:0}
+.thumb{width:44px;height:44px;border-radius:12px;overflow:hidden;display:grid;place-items:center;font-size:18px;font-weight:900;color:#e9d5ff;background:var(--card2);flex:none}
+.pimg{display:block;width:100%;height:100%;object-fit:cover}
+.info{flex:1;min-width:0}
+.info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:9px;background:var(--card2);border:1px solid var(--line);font-weight:800}
+.status{padding:5px 10px;border-radius:999px;font-size:12px;background:#2a1f4a;color:#e9d5ff;font-weight:700}
+.swatches{display:flex;gap:12px;flex-wrap:wrap}
+.sw{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.sw i{width:46px;height:46px;border-radius:50%;background:var(--c);border:3px solid transparent;box-shadow:0 6px 16px #0007}
+.sw.on{color:#fff;font-weight:700}
+.sw.on i{border-color:#fff;box-shadow:0 0 0 3px var(--c)}
+.avatar{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:22px;font-weight:900;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 10px 28px var(--glow)}
+.profile-head{display:flex;gap:14px;align-items:center}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stats3 div{background:var(--card2);border-radius:14px;padding:12px;text-align:center}
+.stats3 strong{display:block;font-size:16px;color:var(--a)}
+.stats3 span{font-size:11px;color:var(--muted)}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,680px);z-index:30;display:grid;grid-template-columns:repeat(7,1fr);align-items:end;background:#0b0816f2;backdrop-filter:blur(16px);border-top:1px solid #ffffff14;border-radius:22px 22px 0 0;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px #0009}
+.nb{display:flex;flex-direction:column;align-items:center;gap:3px;color:#8c84aa;font-size:10px;font-weight:700;position:relative;padding:4px 0}
+.nb i{font-style:normal;font-size:17px;line-height:1}
+.nb.on{color:#fff}
+.nb.on i{color:var(--a);text-shadow:0 0 14px var(--glow)}
+.nb .dot{position:absolute;top:0;right:calc(50% - 20px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--bad);color:#fff;font-size:10px;display:grid;place-items:center}
+.plus{width:56px;height:56px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:32px;font-weight:300;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 0 6px #0b0816,0 10px 30px var(--glow);transform:translateY(-22px)}
+.modal-bg{position:fixed;inset:0;background:#000b;display:flex;align-items:flex-end;justify-content:center;z-index:50}
+@media(min-width:640px){.modal-bg{align-items:center;padding:20px}}
+.sheet{width:min(560px,100%);max-height:92vh;overflow:auto;background:#120e1f;border:1px solid var(--line);border-radius:24px 24px 0 0;padding:22px}
+@media(min-width:640px){.sheet{border-radius:24px}}
+.sheet h2{margin:0 0 4px}
+.auth-wrap{min-height:80vh;display:grid;place-items:center;padding:20px}
+.auth-card{width:min(400px,100%);background:linear-gradient(160deg,#1a1233,#0c0918);border:1px solid var(--line);border-radius:22px;padding:24px}
+.auth-card h1{margin:14px 0 4px;font-size:20px}
+.auth-card p{color:var(--muted);margin:0 0 16px}
+.link{color:#c4b5fd;cursor:pointer;font-weight:700}
+.msg{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:12px;background:#12372e;color:#a7f3d0}
+.msg.err{background:#3f1a2a;color:#fecdd3}
+#toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);opacity:0;background:linear-gradient(120deg,var(--a),var(--b));color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;z-index:70;transition:.25s;pointer-events:none;box-shadow:0 10px 30px var(--glow);max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:520px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .art{height:104px;font-size:46px}
+  .hero-text{padding:16px}
+  .hero-cap{display:none}
+  .two{grid-template-columns:1fr}
+  .pill .lbl{display:none}
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="logo"><i>D</i>DIWW <span>MARKET</span></div>
+    <button class="pill" onclick="go('cart')">🛒 <b id="cartTop">0</b></button>
+  </div>
+</header>
+
+<main class="wrap" id="view"><div class="empty">Menghubungkan ke market...</div></main>
+
+<nav class="bottom hidden" id="bottom">
+  <button class="nb" data-tab="home" onclick="go('home')"><i>⌂</i>Home</button>
+  <button class="nb" data-tab="notif" onclick="go('notif')"><i>🔔</i>Notifikasi<span class="dot hidden" id="notifDot">0</span></button>
+  <button class="nb" data-tab="topup" onclick="go('topup')"><i>💰</i>Top Up</button>
+  <button class="plus" onclick="openSell()" aria-label="Jual item">+</button>
+  <button class="nb" data-tab="history" onclick="go('history')"><i>🧾</i>Riwayat</button>
+  <button class="nb" data-tab="cart" onclick="go('cart')"><i>🛒</i>Keranjang<span class="dot hidden" id="cartDot">0</span></button>
+  <button class="nb" data-tab="profile" onclick="go('profile')"><i>👤</i>Profil</button>
+</nav>
+
+<div id="modalHost"></div>
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* ================= KONFIGURASI ================= */
+const SUPABASE_URL = "https://ptegxnwddtcexstaqqgdt.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Zoh3zJDQf7ueH2GSleSmTw_H_GOAxtX";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const CATS = ["Semua","Item","Akun","Jasa"];
+const FORM_CATS = ["Item","Akun","Jasa"];
+const THEMES = {
+  ungu:{name:"Ungu",a:"#8b5cf6",b:"#6d28d9"},
+  biru:{name:"Biru",a:"#3b82f6",b:"#1d4ed8"},
+  pink:{name:"Pink",a:"#ec4899",b:"#be185d"},
+  hijau:{name:"Hijau",a:"#10b981",b:"#047857"},
+  merah:{name:"Merah",a:"#f43f5e",b:"#be123c"}
+};
+
+/* ================= HELPER ================= */
+const $ = id => document.getElementById(id);
+const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch(e) { return d; } };
+const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
+const money = n => "Rp" + Number(n || 0).toLocaleString("id-ID");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const discOf = p => p.old && p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0;
+const byDateDesc = (a, b) => String(b.date || "").localeCompare(String(a.date || ""));
+
+function toast(t){
+  const el = $("toast");
+  el.textContent = t;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove("show"), 2200);
+}
+function msgFor(e){
+  const m = (e && e.message) || "";
+  if(/stok/i.test(m)) return m;
+  if(/row-level security|permission|policy/i.test(m)) return "Kamu tidak punya izin untuk itu.";
+  if(/not signed in|Kamu harus masuk/i.test(m)) return "Kamu harus masuk dulu.";
+  return m || "Gagal menyimpan. Coba lagi.";
+}
+async function act(fn, ok){
+  try { await fn(); if(ok) toast(ok); }
+  catch(e){ toast(msgFor(e)); }
+}
+
+/* ================= STATE ================= */
+let me = null, profile = null, isOwner = false, loaded = false;
+let state = { items: [], orders: [], topups: [], notifs: [], members: [] };
+let cart = read("diww_cart", {});
+let tab = "home", cat = "Semua", q = "";
+
+const displayName = () => (profile && profile.name) || "Member";
+const findItem = id => state.items.find(p => String(p.id) === String(id));
+const cartQty = () => Object.values(cart).reduce((a, b) => a + b, 0);
+
+function applyTheme(k){
+  const t = THEMES[k] || THEMES.ungu;
+  const r = document.documentElement.style;
+  r.setProperty("--a", t.a);
+  r.setProperty("--b", t.b);
+  r.setProperty("--glow", t.a + "55");
+}
+function setTheme(k){
+  write("diww_theme", k);
+  applyTheme(k);
+  render();
+  toast("Tema diganti ke " + (THEMES[k] ? THEMES[k].name : "Ungu"));
+}
+
+/* ================= AUTH ================= */
+function authView(mode){
+  $("bottom").classList.add("hidden");
+  $("view").innerHTML = `
+  <div class="auth-wrap"><div class="auth-card">
+    <div class="logo"><i>D</i>DIWW <span>MARKET</span></div>
+    ${mode === "login" ? `
+      <h1>Masuk</h1>
+      <p>Masuk untuk belanja, jual item, dan top up.</p>
+      <div class="field"><label>Email</label><input id="aEmail" type="email" autocomplete="email"></div>
+      <div class="field"><label>Password</label><input id="aPass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"></div>
+      <button class="btn block" onclick="login()">Masuk</button>
+      <p style="margin:16px 0 0;text-align:center">Belum punya akun? <span class="link" onclick="authView('register')">Daftar</span></p>
+    ` : `
+      <h1>Daftar</h1>
+      <p>Buat akun untuk mulai belanja dan jual item.</p>
+      <div class="field"><label>Nama tampilan</label><input id="rName" maxlength="24"></div>
+      <div class="field"><label>Email</label><input id="rEmail" type="email" autocomplete="email"></div>
+      <div class="field"><label>Password (minimal 6 karakter)</label><input id="rPass" type="password" autocomplete="new-password" onkeydown="if(event.key==='Enter')register()"></div>
+      <button class="btn block" onclick="register()">Daftar</button>
+      <p style="margin:16px 0 0;text-align:center">Sudah punya akun? <span class="link" onclick="authView('login')">Masuk</span></p>
+    `}
+    <div id="authMsg"></div>
+  </div></div>`;
+}
+function authMsg(t, err){ $("authMsg").innerHTML = `<div class="msg ${err ? "err" : ""}">${esc(t)}</div>`; }
+
+async function login(){
+  const email = $("aEmail").value.trim();
+  const password = $("aPass").value;
+  if(!email || !password) return authMsg("Isi email dan password.", true);
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  if(error) authMsg("Email atau password salah.", true);
+}
+async function register(){
+  const name = $("rName").value.trim();
+  const email = $("rEmail").value.trim();
+  const password = $("rPass").value;
+  if(name.length < 2) return authMsg("Nama minimal 2 huruf.", true);
+  if(!email) return authMsg("Isi email.", true);
+  if(password.length < 6) return authMsg("Password minimal 6 karakter.", true);
+  const { data, error } = await sb.auth.signUp({ email, password, options: { data: { name } } });
+  if(error) return authMsg(error.message, true);
+  if(!data.session) return authMsg("Akun dibuat. Cek email untuk konfirmasi, lalu masuk.");
+}
+async function logout(){
+  await sb.auth.signOut();
+}
+
+/* ================= DATA ================= */
+function photoUrl(path){
+  if(!path) return null;
+  return sb.storage.from("photos").getPublicUrl(path).data.publicUrl;
+}
+function mapItem(r){
+  return { id: r.id, seller: r.seller, sellerName: r.seller_name, name: r.name, game: r.game, cat: r.cat,
+    price: r.price, old: r.old_price, stock: r.stock, desc: r.desc_text, photo: photoUrl(r.photo_path), photoPath: r.photo_path, date: r.created_at };
+}
+async function loadAll(){
+  const [i, o, t, n, p] = await Promise.all([
+    sb.from("items").select("*").order("created_at", { ascending: false }),
+    sb.from("orders").select("*").order("created_at", { ascending: false }),
+    sb.from("topups").select("*").order("created_at", { ascending: false }),
+    sb.from("notifs").select("*").order("created_at", { ascending: false }),
+    sb.from("profiles").select("*")
+  ]);
+  const firstErr = [i, o, t, n, p].find(x => x.error);
+  if(firstErr) toast("Gagal memuat data: " + firstErr.error.message);
+  state.items = (i.data || []).map(mapItem);
+  state.orders = (o.data || []).map(r => ({ id: r.id, buyer: r.buyer, buyerName: r.buyer_name, items: r.items || [], total: r.total, status: r.status, date: r.created_at }));
+  state.topups = (t.data || []).map(r => ({ id: r.id, user: r.user_id, name: r.name, amount: r.amount, status: r.status, date: r.created_at }));
+  state.notifs = (n.data || []).map(r => ({ id: r.id, ic: r.ic, t: r.t, d: r.d, date: r.created_at }));
+  state.members = p.data || [];
+  profile = state.members.find(x => x.id === me.id) || null;
+  isOwner = !!(profile && profile.role === "owner");
+  loaded = true;
+}
+let refreshT = null;
+function refresh(){
+  clearTimeout(refreshT);
+  refreshT = setTimeout(async () => { await loadAll(); live(); }, 300);
+}
+function subscribe(){
+  sb.channel("market")
+    .on("postgres_changes", { event: "*", schema: "public" }, refresh)
+    .subscribe();
+}
+
+async function start(session){
+  me = session.user;
+  $("bottom").classList.remove("hidden");
+  $("view").innerHTML = `<div class="empty">Memuat market...</div>`;
+  await loadAll();
+  if(!profile){
+    // profil belum ada (jarang terjadi), buat dari metadata
+    await sb.from("profiles").upsert({ id: me.id, name: (me.user_metadata && me.user_metadata.name) || "Member" });
+    await loadAll();
+  }
+  subscribe();
+  go("home");
+}
+
+/* ================= NAVIGASI ================= */
+function go(t){
+  tab = t;
+  render();
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+function render(){
+  if(!me) return;
+  document.querySelectorAll(".nb[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  const pages = {home: homeHTML, notif: notifHTML, topup: topupHTML, cart: cartHTML, history: historyHTML, profile: profileHTML};
+  $("view").innerHTML = (pages[tab] || homeHTML)();
+  updateBadges();
+}
+function unreadCount(){ return Math.max(0, notifList().length - read("diww_notif_seen", 0)); }
+function updateBadges(){
+  if(!me) return;
+  const n = cartQty();
+  $("cartTop").textContent = n;
+  $("cartDot").textContent = n;
+  $("cartDot").classList.toggle("hidden", n === 0);
+  const u = unreadCount();
+  $("notifDot").textContent = u;
+  $("notifDot").classList.toggle("hidden", u === 0);
+}
+let queued = false;
+function live(){
+  if(queued) return;
+  queued = true;
+  requestAnimationFrame(() => {
+    queued = false;
+    if(!me) return;
+    updateBadges();
+    if(tab === "home" && $("grid")) { renderGrid(); return; }
+    const a = document.activeElement;
+    if(a && $("view").contains(a) && /INPUT|SELECT|TEXTAREA/.test(a.tagName)) return;
+    render();
+  });
+}
+
+/* ================= THUMB & HOME ================= */
+function thumbHTML(p){
+  return p.photo
+    ? `<img class="pimg" src="${esc(p.photo)}" alt="${esc(p.name)}">`
+    : esc((p.name || "?").charAt(0).toUpperCase());
+}
+function filtered(){
+  const s = q.toLowerCase();
+  return state.items.filter(p =>
+    (cat === "Semua" || p.cat === cat) &&
+    (p.name + " " + p.game + " " + p.cat + " " + (p.desc || "")).toLowerCase().includes(s));
+}
+function itemCard(p){
+  const d = discOf(p);
+  const out = Number(p.stock) <= 0;
+  return `
+  <article class="item" onclick="openItem('${esc(p.id)}')">
+    <div class="art">${thumbHTML(p)}${d ? `<span class="disc">-${d}%</span>` : ""}</div>
+    <div class="body">
+      <div class="game">${esc(p.game)}</div>
+      <h3>${esc(p.name)}</h3>
+      <div class="price"><b>${money(p.price)}</b>${p.old ? `<s>${money(p.old)}</s>` : ""}</div>
+      <div class="small">Penjual: ${esc(p.sellerName || "-")}</div>
+      <div class="foot">
+        <span class="stock ${out ? "out" : ""}">${out ? "Habis" : "Stok " + p.stock}</span>
+        <button class="add" ${out ? "disabled" : ""} onclick="event.stopPropagation();addCart('${esc(p.id)}')" aria-label="Tambah ke keranjang">+</button>
+      </div>
+    </div>
+  </article>`;
+}
+function gridHTML(list){
+  if(!loaded) return `<div class="empty" style="grid-column:1/-1">Memuat item...</div>`;
+  if(!state.items.length) return `<div class="empty" style="grid-column:1/-1">Belum ada item di market. Tekan tombol + di bawah untuk menjual item pertama.</div>`;
+  return list.length ? list.map(itemCard).join("") : `<div class="empty" style="grid-column:1/-1">Item tidak ditemukan.</div>`;
+}
+function homeHTML(){
+  return `
+  <section class="hero">
+    <video src="promo.mp4" autoplay muted loop playsinline preload="auto" onerror="this.remove();document.getElementById('heroFb').classList.remove('hidden')"></video>
+    <div id="heroFb" class="hero-fb hidden">🎮</div>
+    <div class="hero-shade"></div>
+    <div class="hero-cap">DIWW MARKET · Featured</div>
+    <div class="hero-text">
+      <div class="eyebrow">Digital store · item game</div>
+      <h1>Top up, skin &amp; akun <span>termurah</span></h1>
+      <p>Stok diperbarui langsung. Member bisa menjual item miliknya sendiri.</p>
+      <a class="btn" href="#shop">Belanja sekarang</a>
+    </div>
+  </section>
+  <div class="search"><input id="searchBox" placeholder="Cari game, item, atau akun..." value="${esc(q)}" oninput="q=this.value;renderGrid()"></div>
+  <div class="chips">${CATS.map(c => `<button class="chip ${cat === c ? "on" : ""}" onclick="cat='${c}';render()">${c}</button>`).join("")}</div>
+  <div class="section-title" id="shop"><h2>${cat === "Semua" ? "Semua item" : esc(cat)}</h2><small id="count">${filtered().length} item</small></div>
+  <div class="grid" id="grid">${gridHTML(filtered())}</div>`;
+}
+function renderGrid(){
+  const list = filtered();
+  $("grid").innerHTML = gridHTML(list);
+  if($("count")) $("count").textContent = list.length + " item";
+}
+
+/* ================= DETAIL ITEM ================= */
+function openItem(id){
+  const p = findItem(id);
+  if(!p) return;
+  const d = discOf(p);
+  const out = Number(p.stock) <= 0;
+  const mine = me && p.seller === me.id;
+  $("modalHost").innerHTML = `
+  <div class="modal-bg" onclick="if(event.target===this)closeModal()">
+    <div class="sheet">
+      <div class="row" style="margin-bottom:12px"><span class="small">Detail item</span><button class="ghost" onclick="closeModal()">✕</button></div>
+      <div class="art" style="height:120px;border-radius:14px;margin-bottom:12px">${thumbHTML(p)}${d ? `<span class="disc">-${d}%</span>` : ""}</div>
+      <div class="row" style="margin-bottom:10px">
+        <div class="price" style="margin:0"><b style="font-size:15px">${money(p.price)}</b>${p.old ? `<s>${money(p.old)}</s>` : ""}</div>
+        <span class="small">Stok: ${esc(p.stock)}</span>
+      </div>
+      ${mine ? `<p class="small" style="margin:0 0 14px">Ini item milikmu.</p>` : `<button class="btn block" style="margin-bottom:14px" ${out ? "disabled" : ""} onclick="closeModal();addCart('${esc(p.id)}')">${out ? "Habis" : "Beli sekarang"}</button>`}
+      <div class="game">${esc(p.game)}</div>
+      <h2 style="margin:4px 0 8px;font-size:15px">${esc(p.name)}</h2>
+      <p class="small" style="margin:0 0 10px">Kategori: ${esc(p.cat)} · Penjual: ${esc(p.sellerName || "-")}</p>
+      <p style="margin:0">${esc(p.desc || "")}</p>
+    </div>
+  </div>`;
+}
+
+/* ================= KERANJANG & CHECKOUT ================= */
+function persistCart(){ write("diww_cart", cart); updateBadges(); }
+function addCart(id){
+  if(!me) return toast("Masuk dulu untuk belanja");
+  const p = findItem(id);
+  if(!p) return;
+  const n = cart[id] || 0;
+  if(n >= Number(p.stock)) return toast("Stok tidak cukup");
+  cart[id] = n + 1;
+  persistCart();
+  toast("Ditambahkan ke keranjang");
+}
+function changeQty(id, d){
+  const p = findItem(id);
+  const next = (cart[id] || 0) + d;
+  if(p && next > Number(p.stock)) return toast("Stok tidak cukup");
+  if(next <= 0) delete cart[id]; else cart[id] = next;
+  persistCart();
+  render();
+}
+function cartHTML(){
+  const items = Object.entries(cart).map(([id, n]) => ({p: findItem(id), n})).filter(x => x.p && x.n > 0);
+  const total = items.reduce((s, x) => s + x.p.price * x.n, 0);
+  return `
+  <div class="section-title"><h2>Keranjang</h2><small>${cartQty()} item</small></div>
+  <div class="panel">
+    ${items.length ? items.map(({p, n}) => `
+      <div class="line-item">
+        <div class="thumb">${thumbHTML(p)}</div>
+        <div class="info"><b>${esc(p.name)}</b><span class="small">${money(p.price)} · ${esc(p.game)}</span></div>
+        <div class="qty">
+          <button onclick="changeQty('${esc(p.id)}',-1)">−</button><b>${n}</b>
+          <button onclick="changeQty('${esc(p.id)}',1)" ${n >= Number(p.stock) ? "disabled" : ""}>+</button>
+        </div>
+      </div>`).join("")
+    : `<div class="empty">🛒<br><br>Keranjangmu masih kosong.<br><br><button class="btn" onclick="go('home')">Cari item</button></div>`}
+  </div>
+  ${items.length ? `
+  <div class="panel">
+    <div class="row"><span class="muted">Total pembayaran</span><b style="font-size:20px;color:var(--a)">${money(total)}</b></div>
+    <button class="btn block" style="margin-top:16px" onclick="checkout()">Checkout sekarang</button>
+  </div>` : ""}`;
+}
+async function checkout(){
+  if(!me) return toast("Masuk dulu untuk belanja");
+  const lines = Object.entries(cart).filter(([, n]) => n > 0).map(([id, n]) => ({id, qty: n}));
+  if(!lines.length) return;
+  const { error } = await sb.rpc("checkout", { lines });
+  if(error) return toast(msgFor(error));
+  cart = {};
+  persistCart();
+  toast("Pesanan berhasil dibuat 🎉");
+  go("history");
+}
+
+/* ================= TOP UP (QRIS) ================= */
+function topupHTML(){
+  const mine = state.topups.filter(t => t.user === me.id).sort(byDateDesc);
+  return `
+  <div class="section-title"><h2>Top up saldo</h2><small>Minimal Rp5.000</small></div>
+  <div class="panel">
+    <div style="display:grid;place-items:center;margin-bottom:6px">
+      <img src="qris.png" alt="QRIS" style="width:100%;max-width:240px;border-radius:14px;background:#fff;padding:8px" onerror="this.classList.add('hidden');document.getElementById('qrisFb').classList.remove('hidden')">
+      <div id="qrisFb" class="empty hidden" style="width:100%">QRIS belum dipasang.</div>
+    </div>
+    <p class="small" style="text-align:center;margin:10px 0 0">Scan QRIS, bayar, lalu isi nominal di bawah dan tekan "Saya sudah bayar".</p>
+  </div>
+  <div class="panel">
+    <div class="field"><label>Nominal top up (minimal Rp5.000)</label><input id="tAmount" type="number" min="5000" step="1000"></div>
+    <button class="btn block" onclick="sendTopup()">Saya sudah bayar</button>
+  </div>
+  <div class="panel">
+    <h3>Riwayat top up</h3>
+    ${mine.length ? mine.map(t => `
+      <div class="line-item">
+        <div class="info"><b>${money(t.amount)}</b><span class="small">${new Date(t.date).toLocaleString("id-ID")}</span></div>
+        <span class="status">${esc(t.status)}</span>
+      </div>`).join("") : `<div class="small">Belum ada top up.</div>`}
+  </div>`;
+}
+async function sendTopup(){
+  if(!me) return toast("Masuk dulu");
+  const amount = Math.floor(Number($("tAmount").value));
+  if(!(amount >= 5000)) return toast("Minimal top up Rp5.000");
+  await act(() => sb.from("topups").insert({ user_id: me.id, name: displayName(), amount }).then(r => { if(r.error) throw r.error; }),
+    "Terkirim. Menunggu konfirmasi owner.");
+  render();
+}
+async function confirmTopup(id){
+  await act(() => sb.from("topups").update({ status: "Dikonfirmasi" }).eq("id", id).then(r => { if(r.error) throw r.error; }),
+    "Top up dikonfirmasi");
+}
+
+/* ================= NOTIFIKASI ================= */
+function notifList(){
+  const list = [];
+  state.notifs.slice().sort(byDateDesc).forEach(n => list.push({ic: n.ic || "🎁", t: n.t, d: n.d}));
+  state.items.filter(p => discOf(p) > 0).slice(0, 6).forEach(p =>
+    list.push({ic: "🏷️", t: `Diskon ${discOf(p)}% · ${p.name}`, d: `Sekarang ${money(p.price)} (dari ${money(p.old)})`}));
+  state.items.slice().sort(byDateDesc).slice(0, 4).forEach(p =>
+    list.push({ic: "🆕", t: "Item baru dijual", d: `${p.name} oleh ${p.sellerName || "-"} · ${money(p.price)}`}));
+  return list;
+}
+function notifHTML(){
+  const seen = read("diww_notif_seen", 0);
+  const list = notifList();
+  const unread = Math.max(0, list.length - seen);
+  write("diww_notif_seen", list.length);
+  return `
+  <div class="section-title"><h2>Notifikasi</h2><small>${list.length} pemberitahuan</small></div>
+  ${list.length ? list.map((n, i) => `
+    <div class="notif ${i < unread ? "new" : ""}">
+      <div class="ic">${esc(n.ic)}</div>
+      <div><b>${esc(n.t)}</b><span class="small">${esc(n.d)}</span></div>
+    </div>`).join("") : `<div class="empty">Belum ada notifikasi.</div>`}`;
+}
+
+/* ================= RIWAYAT ================= */
+function historyHTML(){
+  const orders = state.orders.filter(o => o.buyer === me.id).sort(byDateDesc);
+  return `
+  <div class="section-title"><h2>Riwayat pembelian</h2><small>${orders.length} transaksi</small></div>
+  ${orders.length ? orders.map(o => `
+    <div class="panel">
+      <div class="row"><b>#${esc(String(o.id).slice(0, 8))}</b><span class="status">${esc(o.status)}</span></div>
+      <div class="small" style="margin:6px 0 10px">${new Date(o.date).toLocaleString("id-ID")}</div>
+      ${(o.items || []).map(i => `
+        <div class="row small" style="padding:4px 0"><span>${esc(i.name)} × ${i.qty}</span><span>${money(i.price * i.qty)}</span></div>`).join("")}
+      <div class="row" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><b>Total</b><b style="color:var(--a)">${money(o.total)}</b></div>
+    </div>`).join("") : `<div class="empty">🧾<br><br>Belum ada pembelian.</div>`}`;
+}
+
+/* ================= PROFIL ================= */
+function profileHTML(){
+  const mine = state.items.filter(l => l.seller === me.id);
+  const myOrders = state.orders.filter(o => o.buyer === me.id);
+  const curTheme = read("diww_theme", "ungu");
+  const name = displayName();
+  return `
+  <div class="section-title"><h2>Profil</h2></div>
+
+  <div class="panel">
+    <div class="profile-head">
+      <div class="avatar">${esc(name.charAt(0).toUpperCase())}</div>
+      <div><b style="font-size:15px">${esc(name)} ${isOwner ? "👑" : ""}</b><div class="small">${isOwner ? "Owner" : "Member"} · ${esc(me.email || "")}</div></div>
+    </div>
+    <div class="stats3">
+      <div><strong>${myOrders.length}</strong><span>Pembelian</span></div>
+      <div><strong>${mine.length}</strong><span>Item dijual</span></div>
+      <div><strong>${cartQty()}</strong><span>Di keranjang</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Pengaturan tampilan</h3>
+    <div class="swatches">${Object.entries(THEMES).map(([k, t]) => `
+      <button class="sw ${curTheme === k ? "on" : ""}" style="--c:${t.a}" onclick="setTheme('${k}')"><i></i>${t.name}</button>`).join("")}</div>
+  </div>
+
+  <div class="panel">
+    <div class="row" style="margin-bottom:12px"><h3 style="margin:0">Barang yang saya jual</h3><button class="ghost" onclick="openSell()">+ Tambah</button></div>
+    ${mine.length ? mine.map(l => `
+      <div class="line-item">
+        <div class="thumb">${thumbHTML(l)}</div>
+        <div class="info"><b>${esc(l.name)}</b><span class="small">${money(l.price)} · Stok ${esc(l.stock)} · ${esc(l.game)}</span></div>
+        <button class="danger" onclick="removeListing('${esc(l.id)}')">Hapus</button>
+      </div>`).join("") : `<div class="small">Belum ada barang dijual. Tekan tombol + di bawah untuk menjual.</div>`}
+  </div>
+
+  <div class="panel">
+    <h3>Informasi akun</h3>
+    <div class="field"><label>Nama tampilan</label><input id="accName" maxlength="24" value="${esc(name)}"></div>
+    <div class="field"><label>Email</label><input value="${esc(me.email || "")}" disabled></div>
+    <button class="btn block" onclick="saveAccount()">Simpan perubahan</button>
+    <button class="ghost" style="width:100%;margin-top:10px;color:#fecdd3" onclick="logout()">Keluar dari akun</button>
+  </div>
+
+  ${isOwner ? ownerHTML() : ""}`;
+}
+function ownerHTML(){
+  const orders = state.orders.slice().sort(byDateDesc);
+  const topups = state.topups.slice().sort(byDateDesc);
+  const members = state.members;
+  return `
+  <div class="panel">
+    <h3>👑 Panel owner</h3>
+
+    <h4>Pesanan masuk (${orders.length})</h4>
+    ${orders.length ? orders.map(o => `
+      <div class="line-item">
+        <div class="info"><b>#${esc(String(o.id).slice(0, 8))} · ${esc(o.buyerName || "-")}</b><span class="small">${money(o.total)} · ${esc(o.status)}</span></div>
+        ${o.status === "Selesai" ? `<span class="status">Selesai</span>` : `<button class="ghost" onclick="setStatus('${esc(o.id)}')">Tandai selesai</button>`}
+      </div>`).join("") : `<div class="small">Belum ada pesanan.</div>`}
+
+    <h4>Top up masuk (${topups.length})</h4>
+    ${topups.length ? topups.map(t => `
+      <div class="line-item">
+        <div class="info"><b>${esc(t.name || "-")} · ${money(t.amount)}</b><span class="small">${esc(t.status)}</span></div>
+        ${t.status === "Dikonfirmasi" ? `<span class="status">Dikonfirmasi</span>` : `<button class="ghost" onclick="confirmTopup('${esc(t.id)}')">Konfirmasi</button>`}
+      </div>`).join("") : `<div class="small">Belum ada top up.</div>`}
+
+    <h4>Member (${members.length})</h4>
+    ${members.map(m => `<div class="small" style="padding:4px 0">• ${esc(m.name)}${m.role === "owner" ? " 👑" : ""}</div>`).join("")}
+
+    <h4>Kirim promo ke notifikasi</h4>
+    <div class="field"><label>Judul</label><input id="pTitle"></div>
+    <div class="field"><label>Isi</label><input id="pDesc"></div>
+    <button class="btn block" onclick="sendPromo()">Kirim promo</button>
+  </div>`;
+}
+async function saveAccount(){
+  const n = $("accName").value.trim();
+  if(n.length < 2) return toast("Nama minimal 2 huruf");
+  await act(() => sb.from("profiles").update({ name: n }).eq("id", me.id).then(r => { if(r.error) throw r.error; }), "Profil diperbarui");
+}
+async function setStatus(id){
+  await act(() => sb.from("orders").update({ status: "Selesai" }).eq("id", id).then(r => { if(r.error) throw r.error; }), "Status diperbarui");
+}
+async function sendPromo(){
+  const t = $("pTitle").value.trim();
+  const d = $("pDesc").value.trim();
+  if(!t) return toast("Judul promo wajib diisi");
+  await act(() => sb.from("notifs").insert({ ic: "🎁", t, d: d || "Cek item diskon di Home." }).then(r => { if(r.error) throw r.error; }), "Promo terkirim");
+}
+async function removeListing(id){
+  const row = findItem(id);
+  await act(async () => {
+    const { error } = await sb.from("items").delete().eq("id", id);
+    if(error) throw error;
+    if(row && row.photoPath) await sb.storage.from("photos").remove([row.photoPath]);
+  }, "Barang dihapus");
+}
+
+/* ================= JUAL (tombol +) ================= */
+function openSell(){
+  if(!me) return toast("Masuk dulu untuk menjual");
+  $("modalHost").innerHTML = `
+  <div class="modal-bg" onclick="if(event.target===this)closeModal()">
+    <div class="sheet">
+      <div class="row"><h2>Jual item</h2><button class="ghost" onclick="closeModal()">✕</button></div>
+      <p class="small" style="margin:0 0 16px">Item akan langsung tampil di Home untuk semua pembeli.</p>
+      <div class="field"><label>Foto item (wajib)</label><input id="sPhoto" type="file" accept="image/*"></div>
+      <div class="field"><label>Nama item</label><input id="sName"></div>
+      <div class="two">
+        <div class="field"><label>Nama game</label><input id="sGame"></div>
+        <div class="field"><label>Kategori</label><select id="sCat">${FORM_CATS.map(c => `<option>${c}</option>`).join("")}</select></div>
+      </div>
+      <div class="two">
+        <div class="field"><label>Harga (Rp)</label><input id="sPrice" type="number" min="1"></div>
+        <div class="field"><label>Harga coret (opsional)</label><input id="sOld" type="number" min="1"></div>
+      </div>
+      <div class="field"><label>Stok</label><input id="sStock" type="number" min="1" value="1"></div>
+      <div class="field"><label>Deskripsi</label><input id="sDesc"></div>
+      <button class="btn block" id="sSave" onclick="saveListing()">Pasang barang</button>
+    </div>
+  </div>`;
+}
+async function saveListing(){
+  const name = $("sName").value.trim();
+  const game = $("sGame").value.trim();
+  const price = Number($("sPrice").value);
+  const old = Number($("sOld").value) || null;
+  const stock = Math.floor(Number($("sStock").value));
+  const file = $("sPhoto").files[0];
+  if(!file) return toast("Foto item wajib diisi");
+  if(!name || !game) return toast("Nama item dan game wajib diisi");
+  if(!(price > 0)) return toast("Harga harus lebih dari 0");
+  if(old && old <= price) return toast("Harga coret harus lebih besar dari harga");
+  if(!(stock >= 1)) return toast("Stok minimal 1");
+
+  $("sSave").disabled = true;
+  const ext = ((file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "")) || "jpg";
+  const path = `${me.id}/${Date.now()}.${ext}`;
+  const up = await sb.storage.from("photos").upload(path, file, { contentType: file.type, upsert: false });
+  if(up.error){ $("sSave").disabled = false; return toast("Foto gagal diupload: " + up.error.message); }
+
+  await act(() => sb.from("items").insert({
+    seller: me.id, seller_name: displayName(), name, game, cat: $("sCat").value,
+    price, old_price: old, stock, desc_text: $("sDesc").value.trim() || "Item dijual oleh member.", photo_path: path
+  }).then(r => { if(r.error) throw r.error; }), "Barang berhasil dipasang 🚀");
+  closeModal();
+  go("profile");
+}
+function closeModal(){ $("modalHost").innerHTML = ""; }
+
+/* ================= START ================= */
+applyTheme(read("diww_theme", "ungu"));
+sb.auth.onAuthStateChange((event, session) => {
+  if(session && (!me || me.id !== session.user.id)) start(session);
+  if(!session && me){ me = null; profile = null; authView("login"); }
+});
+sb.auth.getSession().then(({ data }) => {
+  if(!data.session) authView("login");
+});
+</script>
