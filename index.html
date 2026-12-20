@@ -34,7 +34,9 @@ main{max-width:760px;margin:0 auto;padding:16px 16px 8px}
 .av{width:128px;height:128px;border-radius:50%;margin:0 auto;background:linear-gradient(135deg,#7c3aed,#d946ef);display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:800;position:relative;cursor:pointer}.av img{width:100%;height:100%;object-fit:cover;border-radius:50%}.cam{position:absolute;right:2px;bottom:2px;width:38px;height:38px;border-radius:50%;background:var(--pr);color:#fff;display:flex;align-items:center;justify-content:center;border:3px solid var(--bg);font-style:normal}
 .pl{background:var(--card);border:1px solid var(--bd);border-radius:16px;margin-bottom:6px}.pr2{display:flex;gap:14px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--bd)}.pr2:last-child{border:0}.pr2 svg{color:var(--mu);flex:none}.pr2 div{flex:1;min-width:0}.pr2 small{display:block;color:var(--mu);font-size:12px}.pr2 b{font-weight:600;word-break:break-word}.pr2 .ed{color:var(--ac);background:none;border:0;cursor:pointer;font-weight:700}
 .chips{display:flex;gap:10px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none;padding:11px 22px;border-radius:999px;border:1px solid rgba(196,181,253,.5);background:transparent;color:var(--tx);font:inherit;font-weight:700;cursor:pointer}.chip.on{background:var(--pr);border-color:var(--pr)}
-button{position:relative;overflow:hidden;transition:transform .15s cubic-bezier(.3,1.6,.5,1),filter .15s,background-color .2s;-webkit-tap-highlight-color:transparent}button:active{transform:scale(.92);filter:brightness(1.25)}.card,.av{transition:transform .15s cubic-bezier(.3,1.6,.5,1)}.card:active,.av:active{transform:scale(.96)}
+button{position:relative;overflow:hidden;transition:transform .15s cubic-bezier(.3,1.6,.5,1),filter .15s,background-color .2s;-webkit-tap-highlight-color:transparent}button:active{transform:scale(.92);filter:brightness(1.25)}.av{transition:transform .15s cubic-bezier(.3,1.6,.5,1)}.av:active{transform:scale(.96)}
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}.wd>span{display:inline-block;will-change:transform}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
 .rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none;font-style:normal}@keyframes rp{to{transform:scale(2.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){.rp{display:none}button,.card,.av{transition:none}button:active,.card:active,.av:active{transform:none}}
 #auth{position:fixed;inset:0;z-index:20;overflow:auto;background:radial-gradient(ellipse at 15% 0%,#1b1646 0,transparent 60%) fixed,radial-gradient(ellipse at 95% 100%,#2a0f3d 0,transparent 55%) fixed,#070b17;padding-top:env(safe-area-inset-top,0px)}
@@ -80,6 +82,10 @@ label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
 <div id="modal"></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 // === ISI DUA BARIS INI dengan data proyek Supabase Anda (Project Settings > API) ===
 var SB_URL="https://ptegxnwddtcexstaqgdt.supabase.co",SB_KEY="sb_publishable_Zoh3zJDQf7ueH2GSleSmTw_H_GOAxtX";
@@ -177,11 +183,35 @@ document.getElementById("snow").style.display=S.nosnow?"none":"block";
 var au=document.getElementById("auth");if(au)au.style.display="none";
 V="home";render();window.scrollTo(0,0);if(!POLL)POLL=setInterval(poll,7000);return""}
 async function logout(){modal();try{await SB.auth.signOut()}catch(e){}ME=null;PR=null;clearInterval(POLL);POLL=null;S=blank();AUTH="login";authUI()}
+var RM=matchMedia("(prefers-reduced-motion:reduce)").matches,LEN=null;
+function splitW(el){Array.prototype.slice.call(el.childNodes).forEach(function(n){if(n.nodeType!=3)return;var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(" "))}else{var o=document.createElement("span"),i=document.createElement("span");o.className="wd";i.textContent=w;o.appendChild(i);f.appendChild(o)}});el.replaceChild(f,n)})}
+function animUI(){
+if(RM)return;
+try{
+if(window.gsap&&window.ScrollTrigger){
+gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.getAll().forEach(function(s){if(!document.body.contains(s.trigger))s.kill()});
+document.querySelectorAll("main h2").forEach(function(h){if(h.querySelector(".wd"))return;splitW(h);gsap.from(h.querySelectorAll(".wd>span"),{yPercent:115,opacity:0,duration:.7,ease:"power3.out",stagger:.07,scrollTrigger:{trigger:h,start:"top 92%",once:true}})});
+ScrollTrigger.refresh()}
+}catch(e){}
+try{
+if(window.Motion){
+var M=window.Motion,n=0;
+document.querySelectorAll(".card:not([data-m])").forEach(function(c){
+c.setAttribute("data-m","1");var d=Math.min(n++,5)*.07;c.style.opacity=0;
+var stop=M.inView(c,function(){try{M.animate(c,{opacity:[0,1],transform:["translateY(26px) scale(.95)","translateY(0px) scale(1)"]},{duration:.55,delay:d,ease:"easeOut"})}catch(e){c.style.opacity=1}if(stop)stop()},{amount:.15});
+if(M.hover)M.hover(c,function(){M.animate(c,{transform:"translateY(-6px) scale(1.03)"},{duration:.25});return function(){M.animate(c,{transform:"translateY(0px) scale(1)"},{duration:.25})}});
+var up=function(){M.animate(c,{transform:"translateY(0px) scale(1)"},{duration:.2})};
+c.addEventListener("pointerdown",function(){M.animate(c,{transform:"translateY(0px) scale(.96)"},{duration:.12})});
+c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);c.addEventListener("pointerleave",up)})}
+}catch(e){document.querySelectorAll(".card").forEach(function(c){c.style.opacity=1})}}
+(function(){if(RM||!window.Lenis)return;try{LEN=new Lenis({duration:1.15,easing:function(x){return Math.min(1,1.001-Math.pow(2,-10*x))},prevent:function(n){return !!(n.closest&&n.closest(".md,#auth,.chat,.chips"))}});window.LENIS=LEN;
+if(window.gsap&&window.ScrollTrigger){LEN.on("scroll",ScrollTrigger.update);gsap.ticker.add(function(x){LEN.raf(x*1000)});gsap.ticker.lagSmoothing(0)}else{(function r(x){LEN.raf(x);requestAnimationFrame(r)})(0)}}catch(e){}})();
 var CAT="";
 function chips(){return'<div class="chips" id="chipbox">'+["Akun","Item","Robux","Joki"].map(function(c){return'<button class="chip'+(CAT==c?' on':'')+'" onclick="setCat(this.textContent)">'+c+'</button>'}).join("")+'</div>'}
 var _v;function VE(){if(!_v){_v=document.createElement("video");_v.src=VID;_v.muted=true;_v.loop=true;_v.autoplay=true;_v.playsInline=true;_v.setAttribute("playsinline","");_v.onclick=function(){_v.muted=!_v.muted}}return _v}
 function setCat(c){CAT=CAT==c?"":c;document.getElementById("chipbox").outerHTML=chips();res()}
-function res(){var q=document.getElementById("q").value;document.getElementById("res").innerHTML=cards((q||CAT)?find(q,CAT):find("").slice(0,6));document.getElementById("rt").textContent=q?"Hasil pencarian":(CAT||"Item terbaru")}
+function res(){var q=document.getElementById("q").value;document.getElementById("res").innerHTML=cards((q||CAT)?find(q,CAT):find("").slice(0,6));document.getElementById("rt").textContent=q?"Hasil pencarian":(CAT||"Item terbaru");animUI()}
 function render(){
 document.getElementById("balv").textContent=rp(S.bal);
 function ic(p){return"<svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'>"+p+"</svg>"}
@@ -190,7 +220,7 @@ document.getElementById("nav").innerHTML=N.map(function(n){return'<button class=
 var a=document.getElementById("app");
 a.innerHTML={home:home,produk:produk,pesan:pesan,hist:hist,prof:prof2,owner:owner}[V]();
 if(V=="home"){var vs=document.getElementById("vslot");if(vs){vs.appendChild(VE());var pp=VE().play();if(pp&&pp.catch)pp.catch(function(){})}res()}
-var c=document.getElementById("chat");if(c)c.scrollTop=c.scrollHeight}
+var c=document.getElementById("chat");if(c)c.scrollTop=c.scrollHeight;animUI()}
 function home(){
 return'<div class="ey">✦ Diww Market · Digital Store</div><div class="vid"><div id="vslot"></div><div class="vf"><b>Diww Market</b><span>Featured video</span></div></div>'+
 '<div class="sr"><span>🔍</span><input id="q" type="search" placeholder="Cari item atau game…" oninput="res()"></div>'+
