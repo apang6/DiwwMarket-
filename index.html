@@ -47,7 +47,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .acd input{width:100%;padding:15px;border-radius:14px;border:1px solid var(--bd);background:rgba(5,8,20,.7);color:var(--tx);font:inherit;font-size:16px}
 .acd .big{width:100%;padding:16px;font-size:17px;margin-top:16px;background:#6d3cff;border-radius:14px}
 .sw{text-align:center;margin:16px 0 4px}.sw a{color:var(--ac);font-weight:700;cursor:pointer}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.tl{border:1px solid var(--bd);background:var(--card);border-radius:14px;padding:8px 10px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.tl small{display:block;color:var(--mu);font-size:11px}.tl b{font-size:14px;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.tl{position:relative;border:1px solid var(--bd);background:linear-gradient(160deg,rgba(30,41,80,.72),rgba(15,23,42,.55));border-radius:14px;padding:8px 10px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 14px 28px -10px rgba(0,0,0,.55),0 0 0 1px rgba(196,181,253,.08) inset,0 0 22px -6px rgba(59,130,246,.45);animation:tlfloat 4.2s ease-in-out infinite;transition:transform .25s ease,box-shadow .25s ease;will-change:transform}.tl:nth-child(2){animation-delay:-1.4s}.tl:nth-child(3){animation-delay:-2.8s}.tl:hover{transform:translateY(-4px);box-shadow:0 20px 34px -12px rgba(0,0,0,.6),0 0 28px -4px rgba(196,181,253,.55)}@keyframes tlfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.tl{animation:none}.tl:hover{transform:none}}.tl small{display:block;color:var(--mu);font-size:11px}.tl b{font-size:14px;white-space:nowrap}
 #fab{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:50px;height:50px;padding:0;border-radius:50%;border:1px solid rgba(196,181,253,.5);background:rgba(37,99,235,.88);color:#fff;display:flex;align-items:center;justify-content:center;z-index:6;box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}.card,.box,.pl,.vid,.sr{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 h1{font-size:34px;line-height:1.12;margin:26px 0 10px;letter-spacing:-1px}h1 em{font-style:normal;color:var(--ac)}
@@ -84,18 +84,13 @@ label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
 <div id="modal"></div>
 <button id="fab" onclick="go('bantuan')" aria-label="Bantuan"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 8.5v3M12 13.5v.2"/></svg></button>
 <canvas id="snow" aria-hidden="true"></canvas>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 // === ISI DUA BARIS INI dengan data proyek Supabase Anda (Project Settings > API) ===
 var SB_URL="https://ptegxnwddtcexstaqgdt.supabase.co",SB_KEY="sb_publishable_Zoh3zJDQf7ueH2GSleSmTw_H_GOAxtX";
 window.addEventListener("error",function(e){var b=document.getElementById("errb");if(!b){b=document.createElement("div");b.id="errb";b.style.cssText="position:fixed;left:8px;right:8px;bottom:84px;z-index:99;background:#7f1d1d;color:#fff;padding:10px 12px;border-radius:12px;font-size:12px";document.body.appendChild(b)}b.textContent="Error: "+e.message+" (baris "+e.lineno+")"});
 var MEM={},L=null;try{L=window["local"+"Storage"];L.setItem("_t","1");L.removeItem("_t")}catch(e){L=null}
 var LS={get:function(k){try{return L?L.getItem(k):(k in MEM?MEM[k]:null)}catch(e){return null}},set:function(k,v){try{if(L)L.setItem(k,v);else MEM[k]=String(v)}catch(e){MEM[k]=String(v)}},del:function(k){try{if(L)L.removeItem(k);else delete MEM[k]}catch(e){delete MEM[k]}}};
-var SB=null;try{if(SB_URL.indexOf("http")==0)SB=supabase.createClient(SB_URL,SB_KEY)}catch(e){}
+var SB=null;
 var S,V="home",TAB="beli",CHAT=null,IMG="",KEY="rmarket2";
 var VID="promo.mp4";
 function seed(){return{u:{name:"Pengguna Baru",id:"USR"+Math.floor(1000+Math.random()*9000)},bal:0,
@@ -227,8 +222,8 @@ var up=function(){M.animate(c,{transform:"translateY(0px) scale(1)"},{duration:.
 c.addEventListener("pointerdown",function(){M.animate(c,{transform:"translateY(0px) scale(.96)"},{duration:.12})});
 c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);c.addEventListener("pointerleave",up)})}
 }catch(e){document.querySelectorAll(".card").forEach(function(c){c.style.opacity=1})}}
-(function(){if(RM||!window.Lenis)return;try{LEN=new Lenis({duration:1.15,easing:function(x){return Math.min(1,1.001-Math.pow(2,-10*x))},prevent:function(n){return !!(n.closest&&n.closest(".md,#auth,.chat,.chips"))}});window.LENIS=LEN;
-if(window.gsap&&window.ScrollTrigger){LEN.on("scroll",ScrollTrigger.update);gsap.ticker.add(function(x){LEN.raf(x*1000)});gsap.ticker.lagSmoothing(0)}else{(function r(x){LEN.raf(x);requestAnimationFrame(r)})(0)}}catch(e){}})();
+function initLenis(){if(RM||!window.Lenis)return;try{LEN=new Lenis({duration:1.15,easing:function(x){return Math.min(1,1.001-Math.pow(2,-10*x))},prevent:function(n){return !!(n.closest&&n.closest(".md,#auth,.chat,.chips"))}});window.LENIS=LEN;
+if(window.gsap&&window.ScrollTrigger){LEN.on("scroll",ScrollTrigger.update);gsap.ticker.add(function(x){LEN.raf(x*1000)});gsap.ticker.lagSmoothing(0)}else{(function r(x){LEN.raf(x);requestAnimationFrame(r)})(0)}}catch(e){}}
 var OPEN=false,BAT=null;
 function batUI(){var b=document.getElementById("tbat");if(!b)return;b.textContent=BAT?Math.round(BAT.level*100)+"%"+(BAT.charging?" · isi":""):(navigator.getBattery?"-":"N/A")}
 function tick(){var d=new Date(),j=document.getElementById("tjam"),s=document.getElementById("tsal");if(j)j.textContent=d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}).replace(".",":");if(s&&S)s.textContent=rp(S.bal);batUI()}
@@ -325,10 +320,27 @@ a.innerHTML='<div class="ah">'+document.querySelector("header .logo").outerHTML+
 
 
 document.addEventListener("pointerdown",function(e){var b=e.target.closest&&e.target.closest("button");if(!b||b.disabled)return;var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement("em");s.className="rp";s.style.cssText="width:"+d+"px;height:"+d+"px;left:"+(e.clientX-r.left-d/2)+"px;top:"+(e.clientY-r.top-d/2)+"px";b.appendChild(s);setTimeout(function(){s.remove()},650)});
+function loadLib(src){return new Promise(function(res){var sc=document.createElement("script");sc.src=src;sc.async=true;sc.onload=res;sc.onerror=res;document.head.appendChild(sc)})}
+function withTimeout(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
+async function boot(){
+await withTimeout(Promise.all([
+loadLib("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"),
+loadLib("https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"),
+loadLib("https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"),
+loadLib("https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"),
+loadLib("https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js")
+]),6000);
+try{if(window.supabase&&SB_URL.indexOf("http")==0)SB=supabase.createClient(SB_URL,SB_KEY)}catch(e){}
+try{initLenis()}catch(e){}
 snow();
 S=blank();
-(async function(){if(SB){try{var r=await SB.auth.getSession();if(r.data.session){ME=r.data.session.user;if(await enter())ME=null}}catch(e){}}
-if(!ME){render();authUI()}})();
+try{
+if(SB){var r=await withTimeout(SB.auth.getSession(),8000);
+if(r&&r.data&&r.data.session){ME=r.data.session.user;var m=await withTimeout(enter(),8000);if(m!=="")ME=null}}
+}catch(e){ME=null}
+if(!ME){render();authUI()}
+}
+boot();
 </script>
 </body>
 </html>
